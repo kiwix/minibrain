@@ -3359,10 +3359,10 @@ static int mb_handler(request_rec *r)
                                       "%d:", SHA1_DIGESTSIZE);
         ap_rwrite(                    hex_to_bin(r->pool, hashbag->sha1hex, SHA1_DIGESTSIZE), 
                 SHA1_DIGESTSIZE, r);
-        ap_rprintf(r,             "6:sha256"
-                                      "%d:", SHA256_DIGESTSIZE);
-        ap_rwrite(                    hex_to_bin(r->pool, hashbag->sha256hex, SHA256_DIGESTSIZE), 
-                SHA256_DIGESTSIZE, r);
+        // ap_rprintf(r,             "6:sha256"
+        //                               "%d:", SHA256_DIGESTSIZE);
+        // ap_rwrite(                    hex_to_bin(r->pool, hashbag->sha256hex, SHA256_DIGESTSIZE), 
+        //         SHA256_DIGESTSIZE, r);
 
         /* end of info hash: */
         ap_rputs(             "e", r);
