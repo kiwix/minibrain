@@ -1,5 +1,5 @@
 # pyright: strict, reportUnknownMemberType=false, reportUnknownVariableType=false, reportUnknownArgumentType=false, reportUntypedFunctionDecorator=false
-import datetime
+import datetime as dt
 import urllib.parse
 from collections.abc import Generator
 from typing import NamedTuple
@@ -106,7 +106,7 @@ def run_mirror_scan(
     files_in_db = list(get_existing_files(mirror_ident=mirror_ident))
     files_in_db.sort()  # will make removing faster
 
-    scan_started_on = datetime.datetime.now(tz=datetime.UTC)
+    scan_started_on = dt.datetime.now(tz=dt.UTC)
     scanned_files = get_listing(
         url=url,
         top_includes=top_includes,
@@ -114,7 +114,7 @@ def run_mirror_scan(
         rsync_excludes=rsync_excludes,
     )
     nb_scanned = len(scanned_files)
-    scan_ended_on = datetime.datetime.now(tz=datetime.UTC)
+    scan_ended_on = dt.datetime.now(tz=dt.UTC)
     scan_duration = scan_ended_on - scan_started_on
     files_per_mn = int(nb_scanned / scan_duration.total_seconds() * 60)
     nb_purged = 0
@@ -218,7 +218,7 @@ def mirrorscan(
         logger.info("ENABLING mirror {mirror.identifier} after successful scan")
         mirror.enabled = True
 
-    mirror.last_scan = datetime.datetime.now(tz=datetime.UTC)
+    mirror.last_scan = dt.datetime.now(tz=dt.UTC)
     mirror.scan_fpm = scan.files_per_mn
     logger.info(
         f"Recording last_scan: {format_dt(mirror.last_scan)}, "

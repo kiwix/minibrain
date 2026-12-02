@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 import os
 from collections.abc import Sequence
 from pathlib import Path
@@ -28,13 +28,13 @@ class Incident:
         return False
 
     @classmethod
-    def get(cls, mirror: str) -> datetime.datetime:
-        return datetime.datetime.fromtimestamp(
-            cls.mirror_path(mirror).stat().st_mtime, tz=datetime.UTC
+    def get(cls, mirror: str) -> dt.datetime:
+        return dt.datetime.fromtimestamp(
+            cls.mirror_path(mirror).stat().st_mtime, tz=dt.UTC
         )
 
     @classmethod
-    def set(cls, mirror: str, on: datetime.datetime):
+    def set(cls, mirror: str, on: dt.datetime):
         cls.mirror_path(mirror).parent.mkdir(parents=True, exist_ok=True)
         cls.mirror_path(mirror).touch()
         os.utime(cls.mirror_path(mirror), times=(on.timestamp(), on.timestamp()))

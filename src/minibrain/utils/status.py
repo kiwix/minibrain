@@ -1,5 +1,5 @@
 # pyright: strict, reportUnknownMemberType=false, reportUnknownVariableType=false, reportUnknownArgumentType=false
-import datetime
+import datetime as dt
 
 from peewee import PostgresqlDatabase
 from pydantic import BaseModel
@@ -39,7 +39,7 @@ class MirrorStatus(BaseModel):
     ident: str
     enabled: bool
     online: bool
-    last_scan_on: datetime.datetime | None
+    last_scan_on: dt.datetime | None
     nb_files: int
     total_size: int
     score: int
@@ -48,7 +48,7 @@ class MirrorStatus(BaseModel):
 
 
 class Status(BaseModel):
-    on: datetime.datetime
+    on: dt.datetime
     mirrors: list[MirrorStatus]
 
 
@@ -56,7 +56,7 @@ def get_status() -> Status:
 
     Context.get()
 
-    now = datetime.datetime.now(tz=datetime.UTC)
+    now = dt.datetime.now(tz=dt.UTC)
 
     mirrors: list[MirrorStatus] = []
 

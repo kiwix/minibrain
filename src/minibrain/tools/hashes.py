@@ -1,5 +1,5 @@
 import binascii
-import datetime
+import datetime as dt
 import hashlib
 import logging
 import re
@@ -107,7 +107,7 @@ class HashBag:
         sha1_digest = hashlib.new("sha1", usedforsecurity=False)
         sha256_digest = hashlib.new("sha256", usedforsecurity=False)
 
-        started_on = datetime.datetime.now(tz=datetime.UTC)
+        started_on = dt.datetime.now(tz=dt.UTC)
 
         with open(self.fpath, "rb") as fp:
             while True:
@@ -128,8 +128,7 @@ class HashBag:
         self.sha256 = sha256_digest.digest()
         self.btih = self.get_btih()
         self.duration = (
-            int((datetime.datetime.now(tz=datetime.UTC) - started_on).total_seconds())
-            or 1
+            int((dt.datetime.now(tz=dt.UTC) - started_on).total_seconds()) or 1
         )
 
     def get_btih(self) -> bytes:

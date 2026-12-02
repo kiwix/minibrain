@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 import signal
 import sys
 from types import FrameType
@@ -18,12 +18,12 @@ def format_size_long(size: int, *, binary: bool = True) -> str:
     return f"{size!s} ({format_size(size=size, binary=binary)})"
 
 
-def format_dt(dt: datetime.datetime) -> str:
+def format_dt(dt: dt.datetime) -> str:
     return dt.strftime("%Y-%m-%d @ %H:%M:%S")  # noqa: RUF001
 
 
 def format_ts(ts: int | float) -> str:
-    return format_dt(datetime.datetime.fromtimestamp(ts, tz=datetime.UTC))
+    return format_dt(dt.datetime.fromtimestamp(ts, tz=dt.UTC))
 
 
 def format_timespan(seconds: int | float) -> str:

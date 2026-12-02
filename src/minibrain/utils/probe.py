@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from dataclasses import dataclass
 from http import HTTPStatus
 from queue import SimpleQueue
@@ -16,7 +16,7 @@ logger = context.logger
 
 @dataclass
 class ProbeResponse:
-    on: datetime.datetime
+    on: dt.datetime
     mirror: str
     url: str
     ip4_status_code: HTTPStatus | None = None
@@ -89,7 +89,7 @@ class ProbeResponse:
 def probe_mirror(
     *, mirror: str, base_url: str, v4_only: bool, timeout: int = 5
 ) -> ProbeResponse:
-    now = datetime.datetime.now(tz=datetime.UTC)
+    now = dt.datetime.now(tz=dt.UTC)
 
     ip4_status_code: HTTPStatus | None = None
     ip6_status_code: HTTPStatus | None = None

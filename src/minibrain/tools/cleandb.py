@@ -1,5 +1,5 @@
 # pyright: strict, reportUnknownMemberType=false, reportUnknownVariableType=false, reportUnknownArgumentType=false
-import datetime
+import datetime as dt
 import logging
 
 from peewee import PostgresqlDatabase
@@ -95,12 +95,12 @@ def vacuum(*, dry_run: bool, full: bool = False) -> int:
     if dry_run:
         logger.error(f"[{dry_run=}] Unable to {query} with --dry-run")
 
-    started_on = datetime.datetime.now(tz=datetime.UTC)
+    started_on = dt.datetime.now(tz=dt.UTC)
 
     with Status(status="Querying database…"):
         database.execute_sql(query)
 
-    duration = (datetime.datetime.now(tz=datetime.UTC) - started_on).total_seconds()
+    duration = (dt.datetime.now(tz=dt.UTC) - started_on).total_seconds()
 
     logger.info(f"{query} completed in {format_timespan(duration)}")
 
@@ -148,7 +148,7 @@ def syncmaster(*, master: str, dry_run: bool) -> int:
         logger.error(f"[{dry_run=}] There are {nb_to_delete_files:,} files to delete")
         return 0
 
-    started_on = datetime.datetime.now(tz=datetime.UTC)
+    started_on = dt.datetime.now(tz=dt.UTC)
 
     with Status(status="Querying database…"):
         database.execute_sql(
@@ -157,7 +157,7 @@ def syncmaster(*, master: str, dry_run: bool) -> int:
             (master,),
         )
 
-    duration = (datetime.datetime.now(tz=datetime.UTC) - started_on).total_seconds()
+    duration = (dt.datetime.now(tz=dt.UTC) - started_on).total_seconds()
 
     logger.info(f"Clean up completed in {format_timespan(duration)}")
 
