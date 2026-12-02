@@ -68,7 +68,7 @@ class Hash(BaseModel):
     sha1 = BlobField()
     sha256 = BlobField()
     sha1piecesize = IntegerField()
-    sha1pieces = BlobField()
+    sha1pieces: memoryview[int] = BlobField()  # type: ignore
     btih = BlobField()
     pgp = TextField()
     zblocksize = SmallIntegerField()

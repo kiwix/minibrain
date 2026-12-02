@@ -4,10 +4,21 @@ import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, get_origin
+from typing import Any, NamedTuple, Self, get_origin
 
 from rich.console import Console
 from rich.logging import RichHandler
+
+
+class DHTNode(NamedTuple):
+    host: str
+    port: int
+
+    @classmethod
+    def parse(cls, netloc: str) -> Self:
+        host, ports = netloc.split(":", 1)
+        return cls(host, int(ports))
+
 
 DEFAULT_CONFIG_PATH = os.getenv("MIRRORBRAIN_CONFIG_FILE", "/etc/mirrorbrain.conf")
 DEFAULT_INCIDENTS_FOLDER: Path = (
@@ -30,7 +41,7 @@ DEFAULT_NB_MATCHING_FILES: int = int(os.getenv("NB_MATCHING_FILES", "20"))
 DEFAULT_PROBE_IPV6: bool = bool(os.getenv("PROBE_IPV6", ""))
 DEFAULT_IP6_PROXY: str = os.getenv("IP6_PROXY", "")
 DEFAULT_HTTP_SERVER_HOST: str = os.getenv("HTTP_SERVER_HOST", "0.0.0.0")  # noqa: S104
-DEFAULT_HTTP_SERVER_PORT: int = int(os.getenv("HTTP_SERVER_PORT", "5000"))
+DEFAULT_HTTP_SERVER_PORT: int = int(os.getenv("HTTP_SERVER_PORT", "5001"))
 DEFAULT_HTTP_SERVER_WORKERS: int = int(os.getenv("HTTP_SERVER_WORKERS", "1"))
 DEFAULT_HTTP_SERVER_MAX_CONCURRENCY: int | None = (
     int(os.getenv("HTTP_SERVER_MAX_CONCURRENCY", "2"))
@@ -39,6 +50,29 @@ DEFAULT_HTTP_SERVER_MAX_CONCURRENCY: int | None = (
 )
 DEFAULT_HTTP_SERVER_LOG_LEVEL: str = os.getenv("HTTP_SERVER_LOG_LEVEL", "info")
 DEFAULT_HTTP_SERVER_DISABLE_LOGS: bool = bool(os.getenv("HTTP_SERVER_DISABLE_LOGS", ""))
+DEFAULT_LB_URL: str = os.getenv("LB_URL", "https://lb.download.kiwix.org").rstrip("/")
+DEFAULT_TORRENT_TRACKERS: tuple[str, ...] = tuple(
+    os.environ["TORRENT_TRACKERS"].split(",")
+    if os.getenv("TORRENT_TRACKERS")
+    else [
+        "https://tracker.openzim.org/announce",
+        "udp://tracker.openzim.org:6969/announce",
+    ]
+)
+DEFAULT_DHT_NODES: tuple[DHTNode, ...] = tuple(
+    [DHTNode.parse(node) for node in os.environ["DHT_NODES"].split(",")]
+    if os.getenv("DHT_NODES")
+    else [
+        DHTNode.parse(node)
+        for node in [
+            "dht.libtorrent.org:25401",
+            "dht.transmissionbt.com:6881",
+            "router.bittorrent.com:6881",
+            "router.utorrent.com:6881",
+            "dht.aelitis.com:6881",
+        ]
+    ]
+)
 
 
 @dataclass(kw_only=True)
@@ -87,6 +121,11 @@ class Context:
     http_server_log_level: str = DEFAULT_HTTP_SERVER_LOG_LEVEL
     http_server_max_concurrency: int | None = DEFAULT_HTTP_SERVER_MAX_CONCURRENCY
     http_server_disable_logs: bool = DEFAULT_HTTP_SERVER_DISABLE_LOGS
+
+    # public URL
+    lb_url: str = DEFAULT_LB_URL
+    torrent_trackers: tuple[str, ...] = DEFAULT_TORRENT_TRACKERS
+    dht_nodes: tuple[DHTNode, ...] = DEFAULT_DHT_NODES
 
     # timeouts in seconds
     http_probe_timeout: int = DEFAULT_HTTP_PROBE_TIMEOUT
