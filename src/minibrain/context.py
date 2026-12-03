@@ -56,7 +56,7 @@ DEFAULT_TORRENT_TRACKERS: tuple[str, ...] = tuple(
     if os.getenv("TORRENT_TRACKERS")
     else [
         "https://tracker.openzim.org/announce",
-        "udp://tracker.openzim.org:6969/announce",
+        "udp://tracker.openzim.org:6969",
     ]
 )
 DEFAULT_DHT_NODES: tuple[DHTNode, ...] = tuple(
