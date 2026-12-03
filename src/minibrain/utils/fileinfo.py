@@ -18,6 +18,11 @@ context = Context.get()
 logger = context.logger
 
 
+def mquote(url: str) -> str:
+    """quote for magnet (ie. encode / as well)"""
+    return quote(url, safe="")
+
+
 class MirrorEntry(BaseModel):
     ident: str
     serving: str
@@ -50,13 +55,13 @@ class FileInfo(BaseModel):
             f"&xt=urn:sha1:{self.sha1_b32}"
             f"&xt=urn:md5:{self.md5}"
             f"&xl={self.size}"
-            f"&dn={quote(self.filename)}"  # name
-            f"&as={quote(context.lb_url)}/{self.path}"  # alternative source (lb URL)
+            f"&dn={mquote(self.filename)}"  # name
+            f"&as={mquote(context.lb_url)}/{self.path}"  # alternative source (lb URL)
             f"{'&tr=' if context.torrent_trackers else ''}"
-            f"{'&tr='.join(quote(tracker) for tracker in context.torrent_trackers)}"
+            f"{'&tr='.join(mquote(tracker) for tracker in context.torrent_trackers)}"
             f"{'&ws=' if self.mirrors else ''}"
-            f"{'&ws='.join(quote(mirror.url) for mirror in self.mirrors)}"
-            f"&xs={quote('/'.join((context.lb_url, self.path)))}.torrent"
+            f"{'&ws='.join(mquote(mirror.url) for mirror in self.mirrors)}"
+            f"&xs={'/'.join((context.lb_url, self.path))}.torrent"
         )
 
     def get_torrent(self, pieces: memoryview[int]) -> bytes:
