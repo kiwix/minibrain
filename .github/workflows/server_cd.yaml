@@ -12,17 +12,12 @@ jobs:
 
   rsyncd:
     name: Deploy server Image
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v6
-      - name: Publish minibrain-server Image
-        uses: openzim/docker-publish-action@v10
-        with:
-          image-name: kiwix/minibrain-server
-          on-master: latest
-          restrict-to: kiwix/minibrain
-          context: server
-          registries: ghcr.io
-          credentials:
-            GHCRIO_USERNAME=${{ secrets.GHCR_USERNAME }}
-            GHCRIO_TOKEN=${{ secrets.GHCR_TOKEN }}
+    if: github.repository == 'kiwix/minibrain'
+    uses: openzim/overview/.github/workflows/docker-publish.yaml@v1
+    with:
+      image-name: kiwix/minibrain-server
+      context: server
+      on-main: latest
+    secrets:
+      ghcr_username: ${{ secrets.GHCR_USERNAME }}
+      ghcr_token: ${{ secrets.GHCR_TOKEN }}
